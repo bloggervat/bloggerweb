@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Активность</title>
+<meta name="claude:search" content="«Активность» для iPhone: кольца движения, шаги и часы активности за сегодня, итоги недели с суммой шагов и сравнением с прошлой неделей, раздел наград с выдуманными медалями. Тёмная и светлая темы, анимация загрузки.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Активность">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#000;--mu:#6c6c70;--sep:rgba(60,60,67,.14);--mv:#fa114f;--ex:#8fe32b;--st:#17d4e0;--gr:#2e9e1f;--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);--glow:.0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#fff;--mu:#8e8e93;--sep:rgba(120,120,128,.3);--gr:#8fe32b;--sh:inset 0 1px 0 rgba(255,255,255,.06);--glow:.28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#fff;--mu:#8e8e93;--sep:rgba(120,120,128,.3);--gr:#8fe32b;--sh:inset 0 1px 0 rgba(255,255,255,.06);--glow:.28;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"SF Pro Rounded",ui-rounded,system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{max-width:520px;margin:0 auto;padding:10px 18px 110px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin:10px 0 14px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{color:var(--mu);font-size:15px;font-weight:600;margin-top:4px}
+.pill{font-size:12px;font-weight:700;color:var(--mv);border:1.5px solid var(--mv);border-radius:99px;padding:4px 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);box-shadow:var(--sh);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.chip svg{width:15px;height:15px}
+.chip.up{color:var(--gr);background:color-mix(in srgb,var(--ex) 20%,var(--card))}
+.view{display:none}.view.on{display:block}
+.view.on>*{animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card{background:var(--card);box-shadow:var(--sh);border-radius:24px;padding:18px;margin-bottom:12px;position:relative}
+.lab{font-size:15px;font-weight:700;color:var(--mu)}
+.rings{display:flex;justify-content:center;padding:6px 0 12px;position:relative}
+.rings:before{content:"";position:absolute;width:250px;height:250px;top:-6px;border-radius:50%;background:radial-gradient(closest-side,var(--mv),transparent 70%);opacity:var(--glow);filter:blur(24px)}
+.rg .t{stroke-opacity:.2}
+.rg .p{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.rg.xl{width:228px;height:228px;position:relative}
+.rg.mini{width:42px;height:42px;display:block;margin:0 auto}
+.lg{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--sep)}
+.lg span{font-size:15px;font-weight:700}
+.lg b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.lg small{font-size:15px;font-weight:700;margin-left:3px}
+.num{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 2px}
+.num small{font-size:17px;font-weight:700;color:var(--mu);letter-spacing:0;margin-left:6px}
+.bar{height:10px;border-radius:5px;background:var(--sep);margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#ff375f,var(--mv));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.st b{display:block;font-size:19px;font-weight:800;margin-top:3px}
+.st span{font-size:12px;font-weight:600;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.tile{background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:15px}
+.tile span{font-size:13px;font-weight:700;display:block}
+.tile b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.tile small{font-size:14px;font-weight:700;color:var(--mu);margin-left:4px;letter-spacing:0}
+.plot{position:relative;height:150px;display:flex;gap:8px;align-items:flex-end;margin-top:18px}
+.plot.hr{height:96px;gap:3px}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.b{width:100%;height:0;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#ff375f,var(--mv));opacity:.34;transition:height .95s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.hr .b{border-radius:4px 4px 2px 2px;opacity:1}
+.col.sel .b{opacity:1}
+.goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mu);opacity:.55;pointer-events:none}
+.goal em{position:absolute;right:0;top:-18px;font-size:11px;font-style:normal;font-weight:700;color:var(--mu)}
+.lbls{display:flex;gap:8px;margin-top:8px}
+.lbls span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--mu)}
+.lbls span.sel{color:var(--tx)}
+.hl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mu);margin-top:6px}
+.dy{flex:1;background:none;border:0;padding:6px 0;border-radius:14px;color:var(--mu);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s}
+.dy.sel{background:var(--sep);color:var(--tx)}
+.dys{display:flex;gap:2px;margin-top:10px}
+.dys .dy span{display:block;margin-top:5px}
+.dt{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--sep)}
+.dt .num{font-size:38px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--sep);font-size:15px;font-weight:700}
+.row:first-of-type{border-top:0}
+.row small{display:block;color:var(--mu);font-size:12px;font-weight:600;margin-top:2px}
+.row b{font-size:19px;font-weight:800}
+.wk{display:flex;gap:16px;align-items:center;margin-top:12px}
+.route{width:116px;height:78px;flex:none;border-radius:16px;background:color-mix(in srgb,var(--ex) 14%,var(--bg))}
+.route path{fill:none;stroke:var(--ex);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+.wk b{font-size:19px;font-weight:800;display:block}
+.wk span{font-size:13px;font-weight:600;color:var(--mu);display:block;margin-top:3px}
+.note{color:var(--mu);font-size:12px;text-align:center;margin:18px 12px 0;line-height:1.4}
+.aw{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 6px}
+.am{background:none;border:0;font:inherit;color:var(--tx);text-align:center;cursor:pointer;padding:0}
+.am svg{width:84px;height:84px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));transition:transform .2s}
+.am:active svg{transform:scale(.92)}
+.am span{display:block;font-size:12px;font-weight:700;margin-top:8px;line-height:1.2}
+.am small{display:block;font-size:11px;font-weight:600;color:var(--mu);margin-top:2px}
+.am.lk span{color:var(--mu)}
+.top{display:flex;gap:16px;align-items:center}
+.top svg{width:92px;height:92px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22))}
+.top b{font-size:20px;font-weight:800;display:block;margin:3px 0}
+.mn{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.mn button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);color:var(--tx);font:inherit;font-size:22px;font-weight:700;cursor:pointer;line-height:1}
+.mn button:disabled{opacity:.3}
+.mn b{font-size:18px;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;margin-top:14px}
+.cal>i{font-style:normal;text-align:center;font-size:11px;font-weight:700;color:var(--mu);padding-bottom:4px}
+.cd{position:relative;background:none;border:0;padding:4px 0;border-radius:14px;color:var(--tx);font:inherit;cursor:pointer;transition:background .2s;min-height:48px}
+.cd.sel{background:var(--sep)}
+.rg.cal{width:100%;max-width:40px;display:block;margin:0 auto}
+.cd span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cd.td span{color:var(--mv)}
+.cd.fu{pointer-events:none;color:var(--mu);opacity:.4}
+.plot.mp{height:130px;gap:3px}
+.mp .b{border-radius:4px 4px 2px 2px}
+.bn{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,#ff9f0a 16%,var(--card));border-radius:18px;padding:12px 12px 12px 14px;margin:6px 0 4px;box-shadow:var(--sh);animation:in .5s 2s cubic-bezier(.2,.8,.2,1) both}
+.bn svg{width:26px;height:26px;flex:none;color:#ff9f0a}
+.bn div{flex:1;min-width:0}
+.bn b{display:block;font-size:14px;font-weight:800}
+.bn span{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-top:2px}
+.bn button{border:0;border-radius:99px;background:#ff9f0a;color:#000;font:inherit;font-size:13px;font-weight:800;padding:8px 14px;cursor:pointer;flex:none}
+.bn button.ld{opacity:.65}
+.bn.x{display:none}
+.bn.sk{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-top:.5px solid var(--sep);z-index:5}
+.tab{flex:1;max-width:150px;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer}
+.tab svg{width:27px;height:27px}.tab.on{color:var(--mv)}
+#sh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#sh.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:520px;background:var(--card);border-radius:28px 28px 0 0;padding:28px 24px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;transform:translateY(50px);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+#sh.on .sheet{transform:none}
+.sheet svg{width:150px;height:150px;animation:pop .8s cubic-bezier(.2,1.3,.4,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+@keyframes pop{from{transform:scale(.4) rotate(-50deg);opacity:0}}
+.sheet h3{font-size:24px;font-weight:800;margin:14px 0 6px;letter-spacing:-.01em}
+.sheet p{margin:0;color:var(--mu);font-size:15px;font-weight:600;line-height:1.4}
+.sheet .bar{margin-top:16px}
+#sp{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .55s ease}
+#sp.out{opacity:0;pointer-events:none}
+#sp .rg{width:168px;height:168px}
+#sp .p{transition:none;animation:draw 1.3s cubic-bezier(.3,.7,.2,1) both}
+#sp .p:nth-child(4){animation-delay:.15s}
+#sp .p:nth-child(6){animation-delay:.3s}
+@keyframes draw{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--e)}}
+#sp h2{margin:0;font-size:22px;font-weight:800;opacity:0;animation:fade .6s .9s ease forwards}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sp"><div id="spr"></div><h2>Активность</h2></div>
+<main>
+  <div class="bn" id="bn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.6-3h4.8l.6 3M9 18l.6 3h4.8l.6-3M3 3l18 18"/></svg><div><b>Нет соединения с Samsung Watch 7</b><span>Проверьте Bluetooth и повторите попытку</span></div><button id="bnr">Повторить</button><button id="bnx" aria-label="Закрыть" style="background:none;color:var(--mu);padding:4px 6px;font-size:22px;line-height:1">×</button></div>
+  <section class="view on" id="v-today"></section>
+  <section class="view" id="v-week"></section>
+  <section class="view" id="v-mo"></section>
+  <section class="view" id="v-aw"></section>
+</main>
+<nav class="tabs">
+  <button class="tab on" data-t="today"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="6"/></svg>Сегодня</button>
+  <button class="tab" data-t="week"><svg viewBox="0 0 28 28" fill="currentColor"><rect x="3" y="14" width="5" height="10" rx="2.5"/><rect x="11.5" y="5" width="5" height="19" rx="2.5"/><rect x="20" y="10" width="5" height="14" rx="2.5"/></svg>Неделя</button>
+  <button class="tab" data-t="mo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="6" width="20" height="18" rx="4.5"/><path d="M4 12h20M10 3.5v4M18 3.5v4"/></svg>Месяц</button>
+  <button class="tab" data-t="aw"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="14" cy="12" r="8"/><path d="M9.5 19l-2 7 6.5-3 6.5 3-2-7"/></svg>Награды</button>
+</nav>
+<div id="sh"><div class="sheet" id="shc"></div></div>
+<script>
+(function(){
+var GOAL=10000,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var vals=[12056,13204,10387,14731,7018,11642,12486],prev=[9120,10870,9654,11390,10288,12120,10404];
+var now=new Date();
+var days=vals.map(function(v,i){var d=new Date(now);d.setDate(now.getDate()-(6-i));return{d:d,v:v}});
+var wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],K=['--mv','--ex','--st'];
+var fmt=function(n){return Math.round(n).toLocaleString('ru-RU')};
+var f1=function(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})};
+var kc=function(s){return s*.045},mn=function(s){return s/330},sh=function(s){return Math.min(12,Math.round(s/1100))},km=function(s){return s*.00074};
+var sd=function(d){return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','')};
+var ago=function(n){var d=new Date(now);d.setDate(now.getDate()-n);return sd(d)};
+var pl=function(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m==1&&h!=11?a:(m>1&&m<5&&(h<10||h>20)?b:c))};
+var sel=6,streak=0;for(var i=6;i>=0&&vals[i]>=GOAL;i--)streak++;
+var sum=function(a){return a.reduce(function(x,y){return x+y},0)};
+
+function rg(p,o){var s=o.s,h=s/2;return '<svg class="rg '+o.c+'" viewBox="0 0 '+s+' '+s+'">'+o.r.map(function(r,i){var C=2*Math.PI*r,e=C*(1-Math.min(p[i],1)),b='cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" stroke="var('+K[i]+')" stroke-width="'+o.w+'"';return '<circle class="t" '+b+'/><circle class="p" '+b+' stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" transform="rotate(-90 '+h+' '+h+')" style="--c:'+C+';--e:'+e+'"/>'}).join('')+'</svg>'}
+var XL={s:228,r:[92,68,44],w:22,c:'xl'},MINI={s:44,r:[18,12,6],w:5,c:'mini'},SPL={s:228,r:[92,68,44],w:22,c:'sp'};
+function go(el){requestAnimationFrame(function(){requestAnimationFrame(function(){
+  el.querySelectorAll('.p').forEach(function(c){c.style.strokeDashoffset=c.style.getPropertyValue('--e')});
+  el.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.dataset.w+'%'});
+  el.querySelectorAll('.b').forEach(function(b){b.style.height=b.dataset.h+'%'});
+  el.querySelectorAll('.route path').forEach(function(p){p.style.strokeDashoffset=0});
+})})}
+function count(el,to,d,dec){if(!el)return;var f=dec?f1:fmt;if(RM){el.textContent=f(to);return}var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/d);el.textContent=f(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)}
+var NOTE='<p class="note">Xiao Watch Activity</p>';
+var FL='<svg viewBox="0 0 24 24" fill="#fa114f"><path d="M12 2c1 4-4 6-4 11a6 6 0 0012 0c0-2.500-1-4-2.500-5.500 0 2.500-1 3.500-2.500 3.500 1.500-4 .5-7-3-9z"/></svg>';
+var tile=function(l,c,v,u){return '<div class="tile"><span style="color:'+c+'">'+l+'</span><b>'+v+'<small>'+u+'</small></b></div>'};
+
+function today(){
+  var s=days[6].v,el=document.getElementById('v-today'),tw=[.01,.03,.08,.09,.05,.04,.05,.07,.06,.04,.04,.05,.07,.1,.08,.06,.04,.02,.01],mw=Math.max.apply(null,tw),k=sum(tw);
+  var ds=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}),pk=tw.indexOf(mw);
+  el.innerHTML='<div class="hd"><div><h1>Сегодня</h1><div class="sub">'+ds+'</div></div><span class="pill">Привет, Егор Звягинцев</span></div>'+
+  '<div class="chips"><span class="chip">'+FL+'Серия '+pl(streak,'день','дня','дней')+'</span><span class="chip">Цель '+fmt(GOAL)+' шагов</span></div>'+
+  '<div class="card"><div class="rings">'+rg([kc(s)/600,mn(s)/30,sh(s)/12],XL)+'</div>'+
+  '<div class="lg"><span>Движение</span><div style="color:var(--mv)"><b>'+fmt(kc(s))+'/600</b><small>ккал</small></div></div>'+
+  '<div class="lg"><span>Упражнения</span><div style="color:var(--ex)"><b>'+fmt(mn(s))+'/30</b><small>мин</small></div></div>'+
+  '<div class="lg"><span>Разминка</span><div style="color:var(--st)"><b>'+sh(s)+'/12</b><small>ч</small></div></div></div>'+
+  '<div class="card"><div class="lab">Шаги</div><div class="num"><span id="cs">0</span><small>шагов</small></div>'+
+  '<div class="bar"><i data-w="'+Math.min(100,s/GOAL*100)+'"></i></div>'+
+  '<div class="lab" style="font-size:13px">Цель выполнена на '+Math.round(s/GOAL*100)+'%</div>'+
+  '<div class="plot hr">'+tw.map(function(w){return '<div class="col"><div class="b" data-h="'+Math.max(4,w/mw*100)+'"></div></div>'}).join('')+'</div>'+
+  '<div class="hl"><span>6:00</span><span>12:00</span><span>18:00</span><span>0:00</span></div>'+
+  '<div class="lab" style="font-size:13px;margin-top:10px">Пик активности: '+(pk+6)+':00, '+fmt(s*mw/k)+' шагов в час</div></div>'+
+  '<div class="tiles">'+tile('Дистанция','var(--mv)',f1(km(s)),'км')+tile('Этажи','var(--gr)','14','эт.')+tile('Активное время','var(--st)',fmt(mn(s)),'мин')+tile('Темп ходьбы','#ff9f0a','5,4','км/ч')+'</div>'+
+  '<div class="card"><div class="lab">Тренировка</div><div class="wk"><svg class="route" viewBox="0 0 116 78"><path pathLength="1" d="M12 60C22 38 32 68 48 48S70 12 84 28 104 52 106 20"/></svg><div><b>Быстрая ходьба</b><span>Сегодня, 8:10</span><span>42 мин · 5,1 км · 238 ккал</span></div></div></div>'+NOTE;
+  go(el);count(document.getElementById('cs'),s,1300);
+}
+function detail(){
+  var x=days[sel],o=document.getElementById('dt');if(!o)return;
+  o.innerHTML='<div><div class="lab">'+wd[x.d.getDay()]+', '+sd(x.d)+'</div><div class="num"><span id="ds">0</span><small>шагов</small></div></div><div class="st" style="text-align:right"><span>Дистанция</span><b>'+f1(km(x.v))+' км</b><span style="display:block;margin-top:6px">'+(x.v>=GOAL?'Цель выполнена':'До цели '+fmt(GOAL-x.v))+'</span></div>';
+  count(document.getElementById('ds'),x.v,450);
+  document.querySelectorAll('#v-week .col').forEach(function(c,i){c.classList.toggle('sel',i===sel)});
+  document.querySelectorAll('#v-week .lbls span').forEach(function(c,i){c.classList.toggle('sel',i===sel)});
+  document.querySelectorAll('.dy').forEach(function(c,i){c.classList.toggle('sel',i===sel)});
+}
+function week(){
+  var el=document.getElementById('v-week'),tot=sum(vals),pt=sum(prev),best=0,low=0,hit=0,max=Math.max.apply(null,vals)*1.12,dl=Math.round((tot/pt-1)*100);
+  vals.forEach(function(v,i){if(v>vals[best])best=i;if(v<vals[low])low=i;if(v>=GOAL)hit++});
+  var nm=function(i){return wd[days[i].d.getDay()]+', '+sd(days[i].d)};
+  el.innerHTML='<div class="hd"><div><h1>Неделя</h1><div class="sub">'+sd(days[0].d)+' – '+sd(days[6].d)+'</div></div><span class="pill">Привет, Егор Звягинцев</span></div>'+
+  '<div class="card"><div class="lab">Итоги недели</div><div class="num"><span id="wt">0</span><small>шагов</small></div>'+
+  '<div class="chips" style="margin:10px 0 0"><span class="chip up">'+(dl>=0?'+':'')+dl+'% к прошлой неделе</span><span class="chip">В среднем '+fmt(tot/7)+'</span></div>'+
+  '<div class="g3 st"><div><span>Лучший день</span><b>'+wd[days[best].d.getDay()]+', '+fmt(vals[best])+'</b></div><div><span>Цель выполнена</span><b>'+hit+' из 7 дней</b></div><div><span>Прошлая неделя</span><b>'+fmt(pt)+'</b></div></div></div>'+
+  '<div class="card"><div class="lab">Кольца по дням</div><div class="dys">'+days.map(function(x,i){return '<button class="dy" data-i="'+i+'">'+rg([kc(x.v)/600,mn(x.v)/30,sh(x.v)/12],MINI)+'<span>'+wd[x.d.getDay()]+'</span></button>'}).join('')+'</div></div>'+
+  '<div class="card"><div class="lab">Шаги по дням</div><div class="plot"><div class="goal" style="bottom:'+(GOAL/max*100)+'%"><em>'+fmt(GOAL)+'</em></div>'+days.map(function(x,i){return '<div class="col" data-i="'+i+'"><div class="b" data-h="'+(x.v/max*100)+'"></div></div>'}).join('')+'</div>'+
+  '<div class="lbls">'+days.map(function(x){return '<span>'+wd[x.d.getDay()]+'</span>'}).join('')+'</div><div class="dt" id="dt"></div></div>'+
+  '<div class="tiles">'+tile('Дистанция','var(--mv)',f1(km(tot)),'км')+tile('Активные ккал','#ff9f0a',fmt(kc(tot)),'')+tile('Упражнения','var(--gr)',fmt(mn(tot)),'мин')+tile('Разминка','var(--st)',fmt(sum(vals.map(sh))),'ч')+'</div>'+
+  '<div class="card"><div class="row"><div>Самый активный день<small>'+nm(best)+'</small></div><b style="color:var(--mv)">'+fmt(vals[best])+'</b></div><div class="row"><div>Самый спокойный день<small>'+nm(low)+'</small></div><b>'+fmt(vals[low])+'</b></div><div class="row"><div>Среднее в день<small>Цель '+fmt(GOAL)+'</small></div><b>'+fmt(tot/7)+'</b></div></div>'+NOTE;
+  go(el);count(document.getElementById('wt'),tot,1400);detail();
+  el.querySelectorAll('.col,.dy').forEach(function(c){c.onclick=function(){sel=+c.dataset.i;detail()}});
+}
+
+var IC={star:'M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z',flame:'M12 3c1 3.500-4 5.500-4 10a5 5 0 0010 0c0-2.500-1-4-2.500-5.500 0 2.500-1 3.500-2.500 3.500 1.500-4 .5-6-1-8z',rings:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8a4 4 0 100 8 4 4 0 000-8z',sun:'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.800 1.800M17.600 17.600l1.800 1.800M4.600 19.400l1.800-1.800M17.600 6.400l1.800-1.800',trophy:'M7 3h10v6a5 5 0 01-10 0zM7 5H3.500v1.500A3.500 3.500 0 007 10M17 5h3.500v1.500A3.500 3.500 0 0117 10M12 14v4M8 21h8M10 18h4',flag:'M5 21V4M5 4h13l-2.500 4.500L18 13H5',moon:'M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z',mountain:'M2 20l7-12 4.500 7.500 3-4.500L22 20z',bolt:'M13 2L5 14h6l-1 8 8-12h-6z'};
+var best=vals.indexOf(Math.max.apply(null,vals));
+var A=[
+{n:'Первая десятка',d:'10 000 шагов за один день',ic:'star',c:['#ffd60a','#ff9f0a'],ago:62},
+{n:'Неделя без пропусков',d:'Цель по шагам 7 дней подряд',ic:'flame',c:['#ff6a3d','#fa114f'],ago:41},
+{n:'Три кольца',d:'Закрыть все три кольца за один день',ic:'rings',c:['#ff375f','#c4103f'],ago:55},
+{n:'Ранняя пташка',d:'5 000 шагов до 9 утра',ic:'sun',c:['#ffd60a','#ff9500'],ago:28},
+{n:'Личный рекорд',d:'Самый активный день: '+fmt(vals[best])+' шагов',ic:'trophy',c:['#c6f432','#34c759'],ago:6-best},
+{n:'Марафонец',d:'42,2 км за одну неделю',ic:'flag',c:['#17d4e0','#0a84ff'],ago:2},
+{n:'Вечерний обход',d:'3 000 шагов после 20:00',ic:'moon',c:['#bf5af2','#5e5ce6'],ago:19},
+{n:'Покоритель этажей',d:'50 этажей за один день',ic:'mountain',c:['#30d158','#0a9d58'],ago:34},
+{n:'Серия 30 дней',d:'Цель по шагам 30 дней подряд',ic:'bolt',c:['#ff9f0a','#ff453a'],p:[streak,30]},
+{n:'Сотня дней',d:'100 дней с выполненной целью',ic:'trophy',c:['#ffd60a','#ff9f0a'],p:[34,100]},
+{n:'Миллионер',d:'1 000 000 шагов за всё время',ic:'flag',c:['#64d2ff','#0a84ff'],p:[784210,1000000]},
+{n:'Встретить рассвет',d:'5 000 шагов до 7 утра',ic:'sun',c:['#ff9f0a','#ff375f'],p:[3,5]}];
+function medal(a,z){var lk=!!a.p,id='g'+a.ic+z+(a.n.length);return '<svg viewBox="0 0 96 96"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(lk?'#9a9aa0':a.c[0])+'"/><stop offset="1" stop-color="'+(lk?'#4a4a50':a.c[1])+'"/></linearGradient></defs><circle cx="48" cy="48" r="45" fill="url(#'+id+')" opacity="'+(lk?.55:1)+'"/><circle cx="48" cy="48" r="38" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/><circle cx="48" cy="48" r="45" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.500"/><g transform="translate(28 28) scale(1.670)" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" opacity="'+(lk?.6:1)+'"><path d="'+IC[a.ic]+'"/></g></svg>'}
+function awards(){
+  var el=document.getElementById('v-aw'),got=A.filter(function(a){return!a.p}),last=got.slice().sort(function(a,b){return a.ago-b.ago})[0];
+  el.innerHTML='<div class="hd"><div><h1>Награды</h1><div class="sub">Получено '+got.length+' из '+A.length+'</div></div><span class="pill">Привет, Егор Звягинцев</span></div>'+
+  '<div class="card"><div class="top">'+medal(last,'t')+'<div><div class="lab">Последняя награда</div><b>'+last.n+'</b><div class="lab" style="font-size:13px">'+last.d+'</div><div class="lab" style="font-size:13px;margin-top:4px">'+ago(last.ago)+'</div></div></div><div class="bar"><i data-w="'+got.length/A.length*100+'"></i></div></div>'+
+  '<div class="card"><div class="lab" style="margin-bottom:16px">Все награды</div><div class="aw">'+A.map(function(a,i){return '<button class="am'+(a.p?' lk':'')+'" data-i="'+i+'">'+medal(a,'g')+'<span>'+a.n+'</span><small>'+(a.p?fmt(a.p[0])+' из '+fmt(a.p[1]):ago(a.ago))+'</small></button>'}).join('')+'</div></div>'+NOTE;
+  go(el);el.querySelectorAll('.am').forEach(function(b){b.onclick=function(){open(+b.dataset.i)}});
+}
+function open(i){
+  var a=A[i];
+  document.getElementById('shc').innerHTML=medal(a,'s')+'<h3>'+a.n+'</h3><p>'+a.d+'</p>'+(a.p?'<div class="bar"><i data-w="'+a.p[0]/a.p[1]*100+'"></i></div><p style="margin-top:8px">'+fmt(a.p[0])+' из '+fmt(a.p[1])+'</p>':'<p style="margin-top:10px;color:var(--gr);font-weight:800">Получено '+ago(a.ago)+'</p>');
+  document.getElementById('sh').classList.add('on');go(document.getElementById('shc'));
+}
+document.getElementById('sh').onclick=function(e){if(e.target===this||e.target.closest('.sheet'))this.classList.remove('on')};
+
+var HW=[.01,.03,.08,.09,.05,.04,.05,.07,.06,.04,.04,.05,.07,.1,.08,.06,.04,.02,.01],MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],mo=0,msel=null,ML=[],wk={};
+days.forEach(function(x){wk[x.d.getFullYear()+'-'+x.d.getMonth()+'-'+x.d.getDate()]=x.v});
+function rnd(s){var x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}
+function seed(d){return d.getFullYear()*372+d.getMonth()*31+d.getDate()}
+function valFor(d){var k=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(wk[k]!=null)return wk[k];return Math.round(Math.min(14600,9000+rnd(seed(d))*5300+(d.getDay()%6==0?400:0)))}
+function mdetail(){
+  var el=document.getElementById('md'),x=ML[msel-1],s=x.v,q=seed(x.d),tw=HW.map(function(w,i){return w*(.6+rnd(q+i)*.8)}),mw=Math.max.apply(null,tw),pk=tw.indexOf(mw),k=sum(tw),av=sum(ML.map(function(z){return z.v}))/ML.length,dl=Math.round((s/av-1)*100);
+  el.innerHTML='<div class="lab">'+x.d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'</div><div class="num"><span id="mds">0</span><small>шагов</small></div>'+
+  '<div class="chips" style="margin:8px 0 0"><span class="chip'+(s>=GOAL?' up':'')+'">'+(s>=GOAL?'Цель выполнена':'До цели '+fmt(GOAL-s))+'</span><span class="chip">'+(dl>=0?'+':'')+dl+'% к среднему за месяц</span></div>'+
+  '<div class="rings" style="padding-top:16px">'+rg([kc(s)/600,mn(s)/30,sh(s)/12],XL)+'</div>'+
+  '<div class="lg"><span>Движение</span><div style="color:var(--mv)"><b>'+fmt(kc(s))+'/600</b><small>ккал</small></div></div>'+
+  '<div class="lg"><span>Упражнения</span><div style="color:var(--ex)"><b>'+fmt(mn(s))+'/30</b><small>мин</small></div></div>'+
+  '<div class="lg"><span>Разминка</span><div style="color:var(--st)"><b>'+sh(s)+'/12</b><small>ч</small></div></div>'+
+  '<div class="lab" style="margin-top:14px">Шаги по часам</div><div class="plot hr" style="margin-top:12px">'+tw.map(function(w){return '<div class="col"><div class="b" data-h="'+Math.max(4,w/mw*100)+'"></div></div>'}).join('')+'</div>'+
+  '<div class="hl"><span>6:00</span><span>12:00</span><span>18:00</span><span>0:00</span></div>'+
+  '<div class="g3 st"><div><span>Дистанция</span><b>'+f1(km(s))+' км</b></div><div><span>Этажи</span><b>'+(6+Math.round(rnd(q+3)*16))+'</b></div><div><span>Пик активности</span><b>'+(pk+6)+':00</b></div></div>';
+  go(el);count(document.getElementById('mds'),s,500);
+}
+function month(){
+  var el=document.getElementById('v-mo'),b=new Date(now.getFullYear(),now.getMonth()+mo,1),y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),last=mo===0?now.getDate():n,list=[],i,pa=0,pn=new Date(y,m,0).getDate();
+  for(i=1;i<=last;i++)list.push({d:new Date(y,m,i),v:valFor(new Date(y,m,i))});
+  ML=list;if(msel===null||msel>last)msel=last;
+  for(i=1;i<=pn;i++)pa+=valFor(new Date(y,m-1,i));pa/=pn;
+  var tot=sum(list.map(function(x){return x.v})),av=tot/list.length,hit=list.filter(function(x){return x.v>=GOAL}).length,bd=list.reduce(function(a,x){return x.v>a.v?x:a},list[0]),dl=Math.round((av/pa-1)*100),mx=Math.max.apply(null,list.map(function(x){return x.v}))*1.12;
+  var cells=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(function(w){return '<i>'+w+'</i>'}).join(''),fw=(new Date(y,m,1).getDay()+6)%7;
+  for(i=0;i<fw;i++)cells+='<div></div>';
+  for(i=1;i<=n;i++)cells+=i>last?'<div class="cd fu"><span>'+i+'</span></div>':'<button class="cd'+(i===msel?' sel':'')+(mo===0&&i===last?' td':'')+'" data-i="'+i+'">'+rg([list[i-1].v/GOAL],{s:44,r:[18],w:6,c:'cal'})+'<span>'+i+'</span></button>';
+  var wks=[],cur=null;
+  list.forEach(function(x){if(!cur||(x.d.getDay()+6)%7===0){cur={a:x.d,b:x.d,s:0,n:0,h:0};wks.push(cur)}cur.b=x.d;cur.s+=x.v;cur.n++;if(x.v>=GOAL)cur.h++});
+  el.innerHTML='<div class="hd"><div><h1>Месяц</h1><div class="sub">Шаги и кольца по дням</div></div><span class="pill">Привет, Егор Звягинцев</span></div>'+
+  '<div class="mn"><button id="mp"'+(mo<=-5?' disabled':'')+'>‹</button><b>'+MN[m]+' '+y+'</b><button id="mnx"'+(mo===0?' disabled':'')+'>›</button></div>'+
+  '<div class="card"><div class="lab">Итоги месяца</div><div class="num"><span id="mt">0</span><small>шагов</small></div>'+
+  '<div class="chips" style="margin:10px 0 0"><span class="chip'+(dl>=0?' up':'')+'">'+(dl>=0?'+':'')+dl+'% к прошлому месяцу</span><span class="chip">В среднем '+fmt(av)+'</span></div>'+
+  '<div class="g3 st"><div><span>Лучший, '+sd(bd.d)+'</span><b>'+fmt(bd.v)+'</b></div><div><span>Цель выполнена</span><b>'+hit+' из '+list.length+' дн.</b></div><div><span>Дистанция</span><b>'+f1(km(tot))+' км</b></div></div></div>'+
+  '<div class="card"><div class="lab">Календарь, нажми на день</div><div class="cal">'+cells+'</div></div>'+
+  '<div class="card" id="md"></div>'+
+  '<div class="card"><div class="lab">Шаги по дням</div><div class="plot mp"><div class="goal" style="bottom:'+(GOAL/mx*100)+'%"><em>'+fmt(GOAL)+'</em></div>'+list.map(function(x,j){return '<div class="col'+(j+1===msel?' sel':'')+'" data-i="'+(j+1)+'"><div class="b" data-h="'+(x.v/mx*100)+'"></div></div>'}).join('')+'</div><div class="hl"><span>1</span><span>'+Math.ceil(last/2)+'</span><span>'+last+'</span></div></div>'+
+  '<div class="card"><div class="lab">По неделям</div>'+wks.map(function(w){return '<div class="row"><div>'+(w.a.getDate()===w.b.getDate()?sd(w.a):w.a.getDate()+'–'+sd(w.b))+'<small>Цель выполнена '+w.h+' из '+w.n+' дн.</small></div><b>'+fmt(w.s)+'</b></div>'}).join('')+'</div>'+NOTE;
+  go(el);count(document.getElementById('mt'),tot,1400);mdetail();
+  el.querySelectorAll('.cd[data-i],.col').forEach(function(c){c.onclick=function(){msel=+c.dataset.i;el.querySelectorAll('.cd,.col').forEach(function(z){z.classList.toggle('sel',+z.dataset.i===msel)});mdetail();if(c.classList.contains('cd'))document.getElementById('md').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  document.getElementById('mp').onclick=function(){mo--;msel=null;month()};
+  document.getElementById('mnx').onclick=function(){mo++;msel=null;month()};
+}
+
+function show(t){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  ['today','week','mo','aw'].forEach(function(n){document.getElementById('v-'+n).classList.toggle('on',n===t)});
+  window.scrollTo(0,0);
+  ({today:today,week:week,mo:month,aw:awards})[t]();
+  [].forEach.call(document.getElementById('v-'+t).children,function(c,i){c.style.animationDelay=i*60+'ms'});
+}
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+
+var bn=document.getElementById('bn'),rb=document.getElementById('bnr');
+rb.onclick=function(){if(rb.classList.contains('ld'))return;rb.classList.add('ld');rb.textContent='Поиск…';setTimeout(function(){rb.classList.remove('ld');rb.textContent='Повторить';bn.classList.remove('sk');void bn.offsetWidth;bn.classList.add('sk')},1700)};
+document.getElementById('bnx').onclick=function(){bn.classList.add('x')};
+document.getElementById('spr').innerHTML=rg([.92,.72,.5],SPL);
+try{
+  var c=document.createElement('canvas');c.width=c.height=180;var g=c.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,180,180);g.lineWidth=20;g.lineCap='round';
+  [[66,'#fa114f',.85],[44,'#8fe32b',.7],[22,'#17d4e0',.55]].forEach(function(r){g.strokeStyle=r[1];g.globalAlpha=.25;g.beginPath();g.arc(90,90,r[0],0,7);g.stroke();g.globalAlpha=1;g.beginPath();g.arc(90,90,r[0],-Math.PI/2,-Math.PI/2+Math.PI*2*r[2]);g.stroke()});
+  var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l);
+}catch(e){}
+setTimeout(function(){document.getElementById('sp').classList.add('out');show('today')},RM?300:1900);
+setTimeout(function(){var s=document.getElementById('sp');if(s)s.remove()},RM?900:2600);
+})();
+</script>
+</body>
+</html>
